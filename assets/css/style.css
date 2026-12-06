@@ -1,0 +1,19 @@
+
+h2 {
+    color: #333;
+    font-weight: bold;
+}
+
+.table {
+    background-color: white;
+}
+
+#addBookBtn {
+    padding: 10px 20px;
+}
+
+#submitBtn{
+    background-color: aqua ;
+    text-color:white;
+    
+}
