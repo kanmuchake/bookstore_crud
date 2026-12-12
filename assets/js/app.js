@@ -1,15 +1,23 @@
 
-const bookForm = document.getElementById('bookForm');
-const titleControl = document.getElementById('bookTitle');
-const authorControl = document.getElementById('authorName');
-const priceControl = document.getElementById('bookPrice');
-const categoryControl = document.getElementById('bookCategory');
-const stockControl = document.getElementById('bookStock');
-const dateControl = document.getElementById('publishedDate');
-const bookContainer = document.getElementById('bookContainer');
+const bookForm=document.getElementById('bookForm');
 
-const Addbtn = document.getElementById('submitBtn');
-const updatebtn = document.getElementById('updateBtn');
+const bookTitlecontrol=document.getElementById('bookTitle');
+
+const authorNamecontrol=document.getElementById('authorName');
+
+const bookPricecontrol=document.getElementById('bookPrice');
+
+const bookCategorycontrol=document.getElementById('bookCategory');
+
+const bookStockcontrol=document.getElementById('bookStock');
+
+const publishedDatecontrol=document.getElementById('publishedDate');
+
+const submitBtn=document.getElementById('submitBtn');
+
+const  updateBtn=document.getElementById('updateBtn');
+
+const bookContainer=document.getElementById('bookContainer')
 
 
 let bookArr = [
@@ -64,189 +72,5 @@ let bookArr = [
         publishedDate: "1997-06-26"
     }
 
-];
-
-
-function createtable(arr) {
-    let result = '';
-    arr.forEach((ele, a) => {
-
-        result += `
-        <tr id="${ele.bookId}">
-
-            <td>${a + 1}</td>
-            <td>${ele.bookTitle}</td>
-            <td>${ele.authorName}</td>
-            <td>₹ ${ele.bookPrice}</td>
-            <td>${ele.bookCategory}</td>
-            <td>${ele.bookStock}</td>
-            <td>${ele.publishedDate}</td>
-
-            <td>
-                <button 
-                    class="btn btn-sm btn-outline-info"
-                    data-id="${ele.bookId}"
-                    onclick="onEdit(this)">
-                    <i class="fa-solid fa-pen"></i>
-                    Edit
-                </button>
-            </td>
-
-            <td>
-                <button
-                    class="btn btn-sm btn-outline-danger"
-                    data-id="${ele.bookId}"
-                    onclick="onRemove(this)">
-                    <i class="fa-solid fa-trash"></i>
-                    Delete
-                </button>
-            </td>
-        </tr>
-        `;
-    });
-
-    bookContainer.innerHTML = result;
-
-}
-
-createtable(bookArr);
-
-function onBookAdd(e) {
-    e.preventDefault();
-    let bookObj = {
-        bookId: crypto.randomUUID(),
-        bookTitle: titleControl.value,
-        authorName: authorControl.value,
-        bookPrice: Number(priceControl.value),
-        bookCategory: categoryControl.value,
-        bookStock: Number(stockControl.value),
-        publishedDate: dateControl.value
-    };
-
-
-    console.log(bookObj);
-
-    bookArr.push(bookObj);
-
-    bookForm.reset();
-
-    createtable(bookArr);
-
-    Swal.fire({
-
-        title: "Book Added Successfully!",
-
-        icon: "success",
-
-        timer: 2000
-
-    });
-
-}
-
-function onEdit(ele) {
-    let EDIT_ID = ele.getAttribute('data-id');
-    console.log(EDIT_ID)
-
-    let EDIT_OBJ = bookArr.find(e => {
-
-        return e.bookId == EDIT_ID;
-    });
-
-    console.log(EDIT_OBJ);
-    titleControl.value = EDIT_OBJ.bookTitle;
-    authorControl.value = EDIT_OBJ.authorName;
-    priceControl.value = EDIT_OBJ.bookPrice;
-    categoryControl.value = EDIT_OBJ.bookCategory;
-    stockControl.value = EDIT_OBJ.bookStock;
-    dateControl.value = EDIT_OBJ.publishedDate;
-
-    Addbtn.classList.add('d-none');
-
-    updatebtn.classList.remove('d-none');
-    bookForm.setAttribute('edit-id', EDIT_ID);
-
-}
-
-
-function onBookUpdate() {
-
-    let update_Id = bookForm.getAttribute('edit-id');
-
-    let update_Obj = {
-
-        bookId: update_Id,
-
-        bookTitle: titleControl.value,
-
-        authorName: authorControl.value,
-        bookPrice: Number(priceControl.value),
-        bookCategory: categoryControl.value,
-        bookStock: Number(stockControl.value),
-        publishedDate: dateControl.value
-
-    };
-    console.log(update_Obj);
-    let getIndex = bookArr.findIndex(e => {
-
-        return e.bookId == update_Id;
-    });
-    if (getIndex === -1) {
-        return;
-    }
-    bookArr[getIndex] = update_Obj;
-
-
-    bookForm.reset();
-    Addbtn.classList.remove('d-none');
-
-    updatebtn.classList.add('d-none');
-    bookForm.removeAttribute('edit-id');
-    createtable(bookArr);
-    Swal.fire({
-
-        title: "Book Updated Successfully!",
-
-        icon: "success",
-
-        timer: 2000
-
-    });
-
-}
-function onRemove(r) {
-    let getconfirm = confirm('Are you sure you want to delete this book?');
-    if (getconfirm) { 
-
-        let REMOVE_ID = r.getAttribute('data-id');
-        let removeIndex = bookArr.findIndex(e => {
-
-            return e.bookId == REMOVE_ID;
-
-        });
-
-
-        if (removeIndex !== -1) {
-
-            bookArr.splice(removeIndex, 1);
-        }
-
-        console.log(bookArr);
-
-        createtable(bookArr);
-        Swal.fire({
-
-            title: "Book Deleted Successfully!",
-
-            icon: "success",
-
-            timer: 2000
-
-        });
-    }
-}
-
-bookForm.addEventListener('submit', onBookAdd);
-
-updatebtn.addEventListener('click', onBookUpdate);
+ ];
 
